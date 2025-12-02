@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales - NovaSales Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/theme.css">
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/charts.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-chart-line"></i> NovaSales
+            </div>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-house"></i> Dashboard
+                </a>
+                <a href="sales.html" class="nav-item active">
+                    <i class="fa-solid fa-cart-shopping"></i> Sales
+                </a>
+                <a href="products.html" class="nav-item">
+                    <i class="fa-solid fa-box"></i> Products
+                </a>
+                <a href="customers.html" class="nav-item">
+                    <i class="fa-solid fa-users"></i> Customers
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="mobile-toggle" id="mobileToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+                <div class="page-title">
+                    <p>Pages / Sales</p>
+                    <h2>Sales Management</h2>
+                </div>
+                <div class="nav-actions">
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search sales...">
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fa-regular fa-moon"></i>
+                    </button>
+                    <div class="profile-dropdown">
+                        <div class="avatar">JD</div>
+                        <i class="fa-solid fa-chevron-down"
+                            style="font-size: 0.8rem; color: var(--text-secondary);"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Sales Content -->
+            <div class="dashboard-grid">
+
+                <!-- Sales KPI Cards -->
+                <section class="kpi-section">
+                    <div class="card kpi-card">
+                        <div class="kpi-icon"><i class="fa-solid fa-dollar-sign"></i></div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Total Revenue</span>
+                            <span class="kpi-value">$124,500</span>
+                            <span class="trend-badge trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +12%</span>
+                        </div>
+                    </div>
+                    <div class="card kpi-card">
+                        <div class="kpi-icon"><i class="fa-solid fa-receipt"></i></div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Transactions</span>
+                            <span class="kpi-value">1,240</span>
+                            <span class="trend-badge trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +5%</span>
+                        </div>
+                    </div>
+                    <div class="card kpi-card">
+                        <div class="kpi-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Avg. Transaction</span>
+                            <span class="kpi-value">$100.40</span>
+                            <span class="trend-badge trend-down"><i class="fa-solid fa-arrow-trend-down"></i> -2%</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sales Chart -->
+                <section class="charts-section" style="grid-template-columns: 1fr;">
+                    <div class="card chart-container">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Sales Overview</h3>
+                            <div class="actions">
+                                <button class="btn-secondary">Export</button>
+                            </div>
+                        </div>
+                        <canvas id="salesOverviewChart" style="max-height: 300px;"></canvas>
+                    </div>
+                </section>
+
+                <!-- All Sales Table -->
+                <section class="bottom-section">
+                    <div class="card table-container">
+                        <div class="chart-header">
+                            <h3 class="chart-title">All Transactions</h3>
+                            <div class="filters">
+                                <select class="filter-select">
+                                    <option>All Statuses</option>
+                                    <option>Completed</option>
+                                    <option>Pending</option>
+                                    <option>Refunded</option>
+                                </select>
+                            </div>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Date</th>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#TRX-9871</td>
+                                    <td>Oct 24, 2023</td>
+                                    <td>John Doe</td>
+                                    <td>$120.00</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                    <td><button class="btn-icon"><i class="fa-solid fa-eye"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>#TRX-9872</td>
+                                    <td>Oct 24, 2023</td>
+                                    <td>Jane Smith</td>
+                                    <td>$45.50</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td><button class="btn-icon"><i class="fa-solid fa-eye"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>#TRX-9873</td>
+                                    <td>Oct 23, 2023</td>
+                                    <td>Mike Johnson</td>
+                                    <td>$200.00</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                    <td><button class="btn-icon"><i class="fa-solid fa-eye"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>#TRX-9874</td>
+                                    <td>Oct 23, 2023</td>
+                                    <td>Sarah Williams</td>
+                                    <td>$32.00</td>
+                                    <td><span class="status-badge status-refunded">Refunded</span></td>
+                                    <td><button class="btn-icon"><i class="fa-solid fa-eye"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>#TRX-9875</td>
+                                    <td>Oct 22, 2023</td>
+                                    <td>Chris Brown</td>
+                                    <td>$150.00</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                    <td><button class="btn-icon"><i class="fa-solid fa-eye"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/theme.js"></script>
+    <script src="js/currency.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/sales.js"></script>
+    <script>
+        // Simple Chart for Sales Page
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('salesOverviewChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Revenue',
+                        data: [1200, 1900, 3000, 5000, 2300, 3400, 4500],
+                        borderColor: '#4361ee',
+                        backgroundColor: 'rgba(67, 97, 238, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
